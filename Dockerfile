@@ -25,4 +25,6 @@ COPY --from=build /app/public ./public
 
 EXPOSE 5003
 
-CMD ["sh", "-c", "npx next start -H 0.0.0.0 -p 5003"]
+# Exec form: next gets SIGTERM directly and stops at once on deploy, instead
+# of sh swallowing it until Docker kills the container after 10 s.
+CMD ["node_modules/.bin/next", "start", "-H", "0.0.0.0", "-p", "5003"]
